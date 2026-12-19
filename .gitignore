@@ -1,0 +1,20 @@
+# Godot 4+ cache and imported metadata
+.godot/
+
+# Godot-specific ignores
+*.translation
+
+# Mono / C# artifacts (unused, kept as standard safeguard)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Exported builds and local editor/OS leftovers
+builds/
+export/
+*.tmp
+*.log
+*.swp
+*~
+.DS_Store
+

@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.gd text diff=python
+*.tscn text
+*.tres text
+*.godot text
+*.cfg text
+*.svg text
+*.md text
+*.png binary
+*.jpg binary
+*.webp binary
+
