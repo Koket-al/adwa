@@ -2,13 +2,26 @@
 
 A 3D historical action-adventure game based on Ethiopian history, built step by step with **Godot 4.8** and **GDScript**.
 
-## Current Foundation Scope
-
-This repository currently contains the minimal Godot 4 project foundation:
+## Current Scope (Step 2: Player Movement Foundation)
 
 - **Main Menu (`res://scenes/ui/main_menu.tscn`)**: Displays the **ADWA: THE UNTOLD STORY** title and a **Start Game** button that loads the 3D test scene.
-- **3D Test Scene (`res://scenes/world/test_scene.tscn`)**: Basic 3D scene with a ground plane, procedural sky environment, directional sunlight with shadows, camera, and simple placeholder geometry.
+- **3D Test Scene (`res://scenes/world/test_scene.tscn`)**: Basic 3D scene with a ground plane, procedural sky environment, directional sunlight with shadows, placeholder geometry with static collision bodies, and an instanced playable character.
+- **Third-Person Player (`res://scenes/player/player.tscn`)**: `CharacterBody3D` placeholder character with smooth camera-relative movement (`W`/`A`/`S`/`D`), sprint (`Shift`), jump (`Space`), project gravity, smooth facing rotation, and a `SpringArm3D` third-person mouse-orbit camera (`Escape` releases cursor, left-click recaptures it).
 - **Lightweight Renderer**: Configured with Godot 4's **Compatibility (`gl_compatibility`)** renderer (`OpenGL 3.3 / GLES3`) for smooth performance on modest Linux development hardware.
+
+## Controls
+
+| Action | Input |
+| :--- | :--- |
+| Move Forward (`move_forward`) | `W` |
+| Move Backward (`move_back`) | `S` |
+| Move Left (`move_left`) | `A` |
+| Move Right (`move_right`) | `D` |
+| Sprint (`sprint`) | `Shift` |
+| Jump (`jump`) | `Space` |
+| Orbit Camera | Mouse Move (while captured) |
+| Release Mouse Cursor | `Escape` |
+| Recapture Mouse Cursor | Left Mouse Click |
 
 ## Project Structure
 
@@ -23,11 +36,16 @@ ADWA/
 ├── assets/
 │   └── .gitkeep
 ├── scenes/
+│   ├── player/
+│   │   └── player.tscn
 │   ├── ui/
 │   │   └── main_menu.tscn
 │   └── world/
 │       └── test_scene.tscn
 └── scripts/
+    ├── player/
+    │   ├── player_controller.gd
+    │   └── player_controller.gd.uid
     └── ui/
         ├── main_menu.gd
         └── main_menu.gd.uid
